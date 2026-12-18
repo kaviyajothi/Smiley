@@ -1,77 +1,178 @@
-# Drawing Application (Django)
+# Ex07 Smiley Drawing using HTML5 Canvas
+## Date:
+## AIM:
+To design a web application to draw a smiley face using HTML5 Canvas and JavaScript.
+## DESIGN STEPS:
+### Step 1:
+Create an HTML5 web page with a Canvas element for drawing the smiley face.
 
-A browser-based drawing application built with **Django**, **HTML Canvas**, **CSS**, and **JavaScript**.
+### Step 2:
+Set the width and height of the Canvas and define its drawing area.
 
-## Project structure
+### Step 3:
+Use JavaScript to obtain the Canvas context and draw the circular face using the arc() method.
 
-```text
-drawing_application_django/
-├── manage.py
-├── requirements.txt
-├── README.md
-├── drawing_project/
-│   ├── __init__.py
-│   ├── settings.py
-│   ├── urls.py
-│   ├── asgi.py
-│   └── wsgi.py
-└── drawing_app/
-    ├── __init__.py
-    ├── admin.py
-    ├── apps.py
-    ├── models.py
-    ├── tests.py
-    ├── urls.py
-    ├── views.py
-    ├── migrations/
-    │   └── __init__.py
-    ├── templates/
-    │   └── drawing_app/
-    │       └── index.html
-    └── static/
-        └── drawing_app/
-            ├── css/
-            │   └── style.css
-            └── js/
-                └── drawing.js
+### Step 4:
+Use different colors and drawing methods to create the face, eyes, nose and smiling mouth.
+
+### Step 5:
+Use CSS to create an attractive webpage and properly align the Canvas.
+
+### Step 6:
+Validate the HTML and CSS code and execute the web application in Localhost.
+
+## PROGRAM
+
+# Drawing Studio - Django Drawing Application
+
+## HTML Canvas Code
+
+```html
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing Studio</title>
+
+    <link rel="stylesheet" href="{% static 'drawing_app/css/style.css' %}">
+</head>
+<body>
+
+    <main class="app-shell">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">CREATIVE CANVAS</p>
+                <h1>Drawing Studio</h1>
+                <p class="subtitle">
+                    A simple space to sketch, create and experiment.
+                </p>
+            </div>
+
+            <button id="downloadBtn" class="download-btn" type="button">
+                Download PNG
+            </button>
+        </header>
+
+        <section class="workspace">
+
+            <aside class="toolbar">
+                <div class="toolbar-heading">TOOLS</div>
+
+                <div class="tool-grid">
+
+                    <button class="tool active" data-tool="pencil" type="button">
+                        <span>✎</span>
+                        <small>Pencil</small>
+                    </button>
+
+                    <button class="tool" data-tool="line" type="button">
+                        <span>／</span>
+                        <small>Line</small>
+                    </button>
+
+                    <button class="tool" data-tool="rectangle" type="button">
+                        <span>▱</span>
+                        <small>Rectangle</small>
+                    </button>
+
+                    <button class="tool" data-tool="circle" type="button">
+                        <span>◯</span>
+                        <small>Circle</small>
+                    </button>
+
+                    <button class="tool" data-tool="eraser" type="button">
+                        <span>▰</span>
+                        <small>Eraser</small>
+                    </button>
+
+                </div>
+
+                <div class="control-group">
+                    <label for="colorPicker">DRAWING COLOR</label>
+
+                    <div class="color-control">
+                        <input type="color" id="colorPicker" value="#3457d5">
+                        <span id="colorValue">#3457D5</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="label-row">
+                        <label for="lineWidth">LINE WIDTH</label>
+                        <strong id="widthValue">5 px</strong>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="lineWidth"
+                        min="1"
+                        max="30"
+                        value="5"
+                    >
+                </div>
+
+                <div class="toolbar-actions">
+                    <button id="undoBtn" type="button">
+                        Undo
+                    </button>
+
+                    <button id="clearBtn" type="button">
+                        Clear Canvas
+                    </button>
+                </div>
+
+            </aside>
+
+            <section class="canvas-panel">
+
+                <div class="canvas-heading">
+                    <div>YOUR CANVAS</div>
+                    <span id="statusText">Ready to create</span>
+                </div>
+
+                <div class="canvas-wrap">
+
+                    <canvas
+                        id="drawingCanvas"
+                        width="1200"
+                        height="700">
+                    </canvas>
+
+                </div>
+
+                <div class="canvas-footer">
+                    <span>HTML Canvas · JavaScript</span>
+                    <span>1200 × 700 px</span>
+                </div>
+
+            </section>
+
+        </section>
+
+        <footer>
+            Made with HTML, CSS, JavaScript and Django
+        </footer>
+
+    </main>
+
+    <script src="{% static 'drawing_app/js/drawing.js' %}"></script>
+
+</body>
+</html>
 ```
 
-## Run in VS Code / terminal
 
-1. Extract the ZIP file.
-2. Open the `drawing_application_django` folder in VS Code.
-3. Create and activate a virtual environment:
 
-   **Windows**
-   ```powershell
-   python -m venv venv
-   .\venv\Scripts\activate
-   ```
 
-   **macOS / Linux**
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate
-   ```
 
-4. Install Django:
-   ```bash
-   pip install -r requirements.txt
-   ```
-5. Start the development server:
-   ```bash
-   python manage.py runserver
-   ```
-6. Open http://127.0.0.1:8000/ in your browser.
+## OUTPUT
+<img width="1885" height="951" alt="Screenshot 2026-12-19 010235" src="https://github.com/user-attachments/assets/84b3f7d6-2004-40e5-81c6-d0aba0bd8f31" />
+<img width="1885" height="952" alt="Screenshot 2026-12-19 010301" src="https://github.com/user-attachments/assets/39fd7b1e-8988-49e8-afa1-413a084f149a" />
 
-## Features
 
-- Canvas drawing area
-- Freehand pencil, line, rectangle, and circle tools
-- Eraser
-- Drawing color picker and line-width control
-- Clear canvas
-- Undo last completed action
-- Download drawing as a PNG image
 
-The drawing is handled in the browser using HTML Canvas and JavaScript. Django serves the page and static files.
+## RESULT
+Thus the program for creating Smiley using HTML5 Canvas graphics is successfully executed.
