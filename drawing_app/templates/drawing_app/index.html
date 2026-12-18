@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing Studio</title>
+    <link rel="stylesheet" href="{% static 'drawing_app/css/style.css' %}">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">CREATIVE CANVAS</p>
+                <h1>Drawing Studio</h1>
+                <p class="subtitle">A simple space to sketch, create and experiment.</p>
+            </div>
+            <button id="downloadBtn" class="download-btn" type="button">↓ &nbsp; Download PNG</button>
+        </header>
+
+        <section class="workspace">
+            <aside class="toolbar">
+                <div class="toolbar-heading">TOOLS</div>
+                <div class="tool-grid">
+                    <button class="tool active" data-tool="pencil" type="button" title="Pencil">
+                        <span>✎</span><small>Pencil</small>
+                    </button>
+                    <button class="tool" data-tool="line" type="button" title="Line">
+                        <span>／</span><small>Line</small>
+                    </button>
+                    <button class="tool" data-tool="rectangle" type="button" title="Rectangle">
+                        <span>▱</span><small>Rectangle</small>
+                    </button>
+                    <button class="tool" data-tool="circle" type="button" title="Circle">
+                        <span>◯</span><small>Circle</small>
+                    </button>
+                    <button class="tool" data-tool="eraser" type="button" title="Eraser">
+                        <span>▰</span><small>Eraser</small>
+                    </button>
+                </div>
+
+                <div class="control-group">
+                    <label for="colorPicker">DRAWING COLOR</label>
+                    <div class="color-control">
+                        <input id="colorPicker" type="color" value="#3457d5">
+                        <span id="colorValue">#3457D5</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="label-row">
+                        <label for="lineWidth">LINE WIDTH</label>
+                        <strong id="widthValue">5 px</strong>
+                    </div>
+                    <input id="lineWidth" class="range" type="range" min="1" max="30" value="5">
+                </div>
+
+                <div class="toolbar-actions">
+                    <button id="undoBtn" class="secondary-btn" type="button">↶ &nbsp; Undo</button>
+                    <button id="clearBtn" class="clear-btn" type="button">⌫ &nbsp; Clear canvas</button>
+                </div>
+                <p class="hint">Tip: Choose a tool and drag on the canvas to draw.</p>
+            </aside>
+
+            <section class="canvas-panel">
+                <div class="canvas-heading">
+                    <div><span class="live-dot"></span> YOUR CANVAS</div>
+                    <span id="statusText">Ready to create</span>
+                </div>
+                <div class="canvas-wrap">
+                    <canvas id="drawingCanvas" width="1200" height="700"></canvas>
+                </div>
+                <div class="canvas-footer">
+                    <span>HTML Canvas · JavaScript</span>
+                    <span>1200 × 700 px</span>
+                </div>
+            </section>
+        </section>
+        <footer>Made with HTML, CSS, JavaScript and Django</footer>
+    </main>
+    <script src="{% static 'drawing_app/js/drawing.js' %}"></script>
+</body>
+</html>

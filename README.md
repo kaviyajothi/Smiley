@@ -1,33 +1,77 @@
-# Ex07 Smiley Drawing using HTML5 Canvas
-## Date:
-## AIM:
-To design a web application to draw a smiley face using HTML5 Canvas and JavaScript.
-## DESIGN STEPS:
-### Step 1:
-Create an HTML5 web page with a Canvas element for drawing the smiley face.
+# Drawing Application (Django)
 
-### Step 2:
-Set the width and height of the Canvas and define its drawing area.
+A browser-based drawing application built with **Django**, **HTML Canvas**, **CSS**, and **JavaScript**.
 
-### Step 3:
-Use JavaScript to obtain the Canvas context and draw the circular face using the arc() method.
+## Project structure
 
-### Step 4:
-Use different colors and drawing methods to create the face, eyes, nose and smiling mouth.
+```text
+drawing_application_django/
+├── manage.py
+├── requirements.txt
+├── README.md
+├── drawing_project/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+└── drawing_app/
+    ├── __init__.py
+    ├── admin.py
+    ├── apps.py
+    ├── models.py
+    ├── tests.py
+    ├── urls.py
+    ├── views.py
+    ├── migrations/
+    │   └── __init__.py
+    ├── templates/
+    │   └── drawing_app/
+    │       └── index.html
+    └── static/
+        └── drawing_app/
+            ├── css/
+            │   └── style.css
+            └── js/
+                └── drawing.js
+```
 
-### Step 5:
-Use CSS to create an attractive webpage and properly align the Canvas.
+## Run in VS Code / terminal
 
-### Step 6:
-Validate the HTML and CSS code and execute the web application in Localhost.
+1. Extract the ZIP file.
+2. Open the `drawing_application_django` folder in VS Code.
+3. Create and activate a virtual environment:
 
-## PROGRAM
+   **Windows**
+   ```powershell
+   python -m venv venv
+   .\venv\Scripts\activate
+   ```
 
+   **macOS / Linux**
+   ```bash
+   python3 -m venv venv
+   source venv/bin/activate
+   ```
 
+4. Install Django:
+   ```bash
+   pip install -r requirements.txt
+   ```
+5. Start the development server:
+   ```bash
+   python manage.py runserver
+   ```
+6. Open http://127.0.0.1:8000/ in your browser.
 
-## OUTPUT
+## Features
 
+- Canvas drawing area
+- Freehand pencil, line, rectangle, and circle tools
+- Eraser
+- Drawing color picker and line-width control
+- Clear canvas
+- Undo last completed action
+- Download drawing as a PNG image
 
-
-## RESULT
-Thus the program for creating Smiley using HTML5 Canvas graphics is successfully executed.
+The drawing is handled in the browser using HTML Canvas and JavaScript. Django serves the page and static files.
